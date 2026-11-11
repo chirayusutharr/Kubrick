@@ -1,4 +1,5 @@
 package com.example.kubrick.data.remote
+import com.example.kubrick.data.model.ExternalIdsResponse
 
 import com.example.kubrick.data.model.MovieResponse
 import com.example.kubrick.data.model.GenreResponse
@@ -7,11 +8,15 @@ import retrofit2.http.Query
 import com.example.kubrick.data.model.MovieDetails
 import com.example.kubrick.data.model.CreditsResponse
 import retrofit2.http.Path
+import com.example.kubrick.data.model.DirectorDetails
+
 
 interface TmdbApi {
 
     @GET("trending/all/week")
     suspend fun getTrending(): MovieResponse
+
+
 
     @GET("movie/popular")
     suspend fun getPopular(): MovieResponse
@@ -48,4 +53,16 @@ interface TmdbApi {
     suspend fun getMovieCredits(
         @Path("movie_id") movieId: Int
     ): CreditsResponse
+
+    @GET("person/{person_id}")
+    suspend fun getDirectorDetails(
+        @Path("person_id") personId: Int
+    ): DirectorDetails
+
+//    get the imdb ID
+
+    @GET("movie/{movie_id}/external_ids")
+    suspend fun getMovieExternalIds(
+        @Path("movie_id") movieId: Int
+    ): ExternalIdsResponse
 }

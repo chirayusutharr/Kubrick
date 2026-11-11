@@ -29,13 +29,35 @@ data class MovieDetails(
 }
 
 data class CreditsResponse(
-    val cast: List<CastMember> = emptyList()
+    val cast: List<CastMember> = emptyList(),
+    val crew: List<CrewMember> = emptyList()
 )
-
 data class CastMember(
     val id: Int,
     val name: String,
     val character: String? = null,
+
+    @SerializedName("profile_path")
+    val profilePath: String? = null
+)
+
+data class DirectorDetails(
+    val id: Int,
+    val name: String,
+    val biography: String? = null,
+    @SerializedName("profile_path")
+    val profilePath: String? = null,
+    @SerializedName("place_of_birth")
+    val placeOfBirth: String? = null,
+    @SerializedName("birthday")
+    val birthday: String? = null
+)
+
+data class CrewMember(
+    val id: Int,
+    val name: String,
+    val job: String? = null,
+    val department: String? = null,
 
     @SerializedName("profile_path")
     val profilePath: String? = null

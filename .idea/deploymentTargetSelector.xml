@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-03T14:14:45.147355Z">
+        <DropdownSelection timestamp="2026-11-11T06:34:04.643526Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=/Users/macbug/.android/avd/Medium_Phone.avd" />
+              <DeviceId pluginId="Default" identifier="serial=100.83.120.58:5555;connection=fb2e6525" />
             </handle>
           </Target>
         </DropdownSelection>

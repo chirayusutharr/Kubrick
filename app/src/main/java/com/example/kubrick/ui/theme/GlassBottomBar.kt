@@ -50,7 +50,7 @@ fun GlassBottomBar(
                 effects = {
                     vibrancy()
                     blur(2.dp.toPx())
-                    lens(16.dp.toPx(), 32.dp.toPx())
+                    lens(25.dp.toPx(), 32.dp.toPx())
                 },
                 onDrawSurface = {
                     drawRect(Color.DarkGray.copy(alpha = 0.12f))

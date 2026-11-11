@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+//import androidx.compose.foundation.layout.*
+//import androidx.compose.foundation.rememberScrollState
+//import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -29,9 +29,11 @@ import androidx.compose.ui.unit.*
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.kubrick.data.model.Movie
-import com.kyant.backdrop.backdrops.LayerBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop
+//import com.kyant.backdrop.backdrops.LayerBackdrop
+//import com.kyant.backdrop.backdrops.layerBackdrop
 import androidx.compose.foundation.clickable
+
+
 
 
 private const val IMAGE_URL =
@@ -42,7 +44,7 @@ val CardColor = Color(0xFF202B2F)
 val Accent = Color(0xFFB8D9D4)
 @Composable
 fun HomeTabScreen(
-
+    onMovieClick: (Movie) -> Unit,
     vm: HomeViewModel = viewModel()
 ) {
     val state by vm.state.collectAsState()
@@ -187,27 +189,32 @@ fun HomeTabScreen(
 
         // FEATURED BANNER
         if (state.movies.isNotEmpty()) {
-            FeaturedBanner(state.movies.first())
+            FeaturedBanner(
+                movie = state.movies.first(),
+                onClick = {
+                    onMovieClick(state.movies.first())
+                }
+            )
         }
 
         Spacer(Modifier.height(26.dp))
 
-        // TRENDING MOVIES
         MovieSliderSection(
             title = "Trending",
-            movies = state.movies
+            movies = state.movies,
+            onMovieClick = onMovieClick
         )
 
-        // TOP RATED MOVIES
         MovieSliderSection(
             title = "Top Rated",
-            movies = state.topRatedMovies
+            movies = state.topRatedMovies,
+            onMovieClick = onMovieClick
         )
 
-        // HOTSTAR
         MovieSliderSection(
-            title = "Hotstar",
-            movies = state.topRatedMovies
+            title = "Hotstar Picks",
+            movies = state.popularMovies,
+            onMovieClick = onMovieClick
         )
     }
 }
@@ -237,13 +244,17 @@ fun GenreChip(
 }
 
 @Composable
-fun FeaturedBanner(movie: Movie) {
+fun FeaturedBanner(
+    movie: Movie,
+    onClick: () -> Unit
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 18.dp)
-            .height(205.dp)
+            .height(300.dp)
             .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
     ) {
         AsyncImage(
             model = movie.backdropPath?.let {
@@ -295,11 +306,17 @@ fun FeaturedBanner(movie: Movie) {
     }
 }
 
+
 @Composable
-fun MovieCard(movie: Movie) {
+fun MovieCard(
+    movie: Movie,
+    onClick: () -> Unit
+) {
     Column(
-        modifier = Modifier.width(150.dp)
-    )   {
+        modifier = Modifier
+            .width(150.dp)
+            .clickable(onClick = onClick)
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -352,18 +369,15 @@ fun MovieCard(movie: Movie) {
             fontSize = 13.sp,
             maxLines = 1
         )
-
-
     }
-
-
 }
 
 @Composable
 fun MovieSliderSection(
     title: String,
-    movies: List<Movie>
-) {
+    movies: List<Movie>,
+    onMovieClick: (Movie) -> Unit
+){
     if (movies.isEmpty()) return
 
     Spacer(Modifier.height(30.dp))
@@ -379,14 +393,13 @@ fun MovieSliderSection(
     Spacer(Modifier.height(16.dp))
 
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(horizontal = 18.dp)
     ) {
-        items(
-            items = movies,
-            key = { movie -> movie.id }
-        ) { movie ->
-            MovieCard(movie)
+        items(movies, key = { it.id }) { movie ->
+            MovieCard(movie = movie) {
+                onMovieClick(movie)
+            }
         }
     }
 }

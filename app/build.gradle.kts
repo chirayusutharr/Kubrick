@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.kubrick"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -61,8 +61,17 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
 
+//    Media3
+    implementation("dev.jdtech.mpv:libmpv:1.0.0")
+
+//backgrnd torrent service Converterinng magnet linkt to http url
+    implementation("com.frostwire:jlibtorrent-android:2.0.15.3")
+//player Component
+    implementation("androidx.compose.material:material-icons-extended")
+
 //    ackdrop by Kyant,
     implementation("io.github.kyant0:backdrop:2.0.1")
+
 //    nav
     implementation("androidx.navigation:navigation-compose:2.9.6")
     // Material icons
